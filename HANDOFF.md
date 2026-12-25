@@ -6,13 +6,19 @@ API mínima en `app/main.py`: `GET /health`, `GET /tareas` y `POST /tareas`. El 
 
 ## Verificación
 
-Los comandos reproducibles son instalar dependencias con `python -m pip install -r requirements.txt`, iniciar con `uvicorn app.main:app --reload` y ejecutar `python -m pytest -q`. La ejecución local `3 passed` fue anticipada por el Implementador y no constituye verificación formal. El Verificador formal todavía no ha ejecutado pytest ni smoke. En el HEAD anterior a esta corrección (`967a76fa30b6f73a0b626f94fd5c21e15a8726f4`), dos checks `pytest` de GitHub Actions terminaron en `FAILURE`: [run 51755121042](https://github.com/azaelr2/Azael_Code/actions/runs/51755121042) y [run 51755111890](https://github.com/azaelr2/Azael_Code/actions/runs/51755111890). Los logs de fallo no están disponibles: `gh run view --log-failed` reportó `log not found`.
+Los comandos reproducibles son instalar dependencias con `python -m pip install -r requirements.txt`, iniciar con `uvicorn app.main:app --reload` y ejecutar `python -m pytest -q`. La corrida local `3 passed` fue anticipada por el Implementador y no constituye verificación formal. El Verificador aún no ha ejecutado pytest ni smoke.
 
 Este repositorio no tenía una convención previa de receta/skill de verificación; se documentaron los comandos reproducibles en `README.md` en vez de agregar una estructura nueva.
 
+En el SHA publicado `305e9d507330b5cbb82b8457aefd92c67a42a88a`, los dos check runs de GitHub Actions terminaron en `FAILURE` antes de iniciar los jobs por un bloqueo de facturación: [run 51755436824](https://github.com/azaelr2/Azael_Code/actions/runs/51755436824) y [run 51755430957](https://github.com/azaelr2/Azael_Code/actions/runs/51755430957). pytest no llegó a ejecutarse. Estos resultados no significan que pytest haya fallado ni que CI esté verde.
+
+La revisión de ese SHA pidió ajustes debido al estado documentado en HANDOFF. Después de esta corrección, el Verificador debe esperar una nueva aprobación estática del SHA posterior a este cambio antes de ejecutar pytest o smoke.
+
+Este update es solo documental. El commit nuevo cambia el SHA de la rama; no se modifican `app/`, tests ni workflow.
+
 ## Estado de Git
 
-El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN` y en estado `DRAFT`. La rama es `feature/piloto-fastapi-tareas`, con base `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El HEAD remoto publicado antes de esta corrección documental era `967a76fa30b6f73a0b626f94fd5c21e15a8726f4`. El Revisor pidió corregir el estado remoto; esta corrección es solo documentación. No se ha realizado push de este commit de documentación; queda pendiente para el Orquestador.
+El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN` y `DRAFT`. La rama es `feature/piloto-fastapi-tareas`, con base `main` en `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El SHA publicado que corrige este cambio documental es `305e9d507330b5cbb82b8457aefd92c67a42a88a`. Se creará un commit docs-only local en esta misma rama; no se hará push.
 
 ## Límites conocidos
 
