@@ -10,15 +10,15 @@ Los comandos reproducibles son instalar dependencias con `python -m pip install 
 
 Este repositorio no tenía una convención previa de receta/skill de verificación; se documentaron los comandos reproducibles en `README.md` en vez de agregar una estructura nueva.
 
-Para el SHA publicado de referencia `c6c4dd766a08c4647b285abd96ed8f9b92eea820` —observado antes de esta corrección documental—, los runs de pytest de GitHub Actions [51755781362](https://github.com/azaelr2/Azael_Code/actions/runs/51755781362) y [51755776136](https://github.com/azaelr2/Azael_Code/actions/runs/51755776136) terminaron en `FAILURE` antes de iniciar los jobs debido al bloqueo de facturación. pytest no llegó a ejecutarse; esto no es un fallo de la suite ni significa que CI esté verde.
+Para el SHA de referencia `310db7660bbec7e93081867fa90db28c1fbac2a3`, los runs de pytest de GitHub Actions [51756324839](https://github.com/azaelr2/Azael_Code/actions/runs/51756324839) y [51756320379](https://github.com/azaelr2/Azael_Code/actions/runs/51756320379) terminaron en `FAILURE` porque la cuenta quedó bloqueada por facturación antes de empezar los jobs. pytest no llegó a ejecutarse; esto no es un fallo de la suite y tampoco significa que CI esté verde.
 
-Cada SHA publicado requiere su propia revisión estática antes de habilitar al Verificador. El SHA de referencia anterior no es el HEAD resultante de esta corrección documental.
+Cada SHA nuevo requiere revisión estática antes de la verificación.
 
-La corrección es docs-only y se hace en la misma rama. No se modifican `app/`, tests ni workflow; no se ejecutan pruebas ni smoke y no se hace push.
+La corrección actual es docs-only y se realiza en la misma rama. No se modifican `app/`, tests ni workflow. No se ejecutan pruebas ni smoke.
 
 ## Estado de GitHub
 
-El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN/DRAFT`. La rama es `feature/piloto-fastapi-tareas` y la base es `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El SHA publicado `c6c4dd766a08c4647b285abd96ed8f9b92eea820` es únicamente el SHA de referencia observado antes de esta corrección documental, no el HEAD resultante. Se crea un commit docs-only local en esta misma rama; no se hace push.
+El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN/DRAFT`. La rama es `feature/piloto-fastapi-tareas` y la base es `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El HEAD publicado que se observó antes de esta corrección documental fue 310db7660bbec7e93081867fa90db28c1fbac2a3; esta actualización docs-only se realiza en la misma rama y su nuevo SHA se reporta por Orquestador.
 
 ## Límites conocidos
 
