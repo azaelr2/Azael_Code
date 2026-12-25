@@ -6,19 +6,19 @@ API mínima en `app/main.py`: `GET /health`, `GET /tareas` y `POST /tareas`. El 
 
 ## Verificación
 
-Los comandos reproducibles son instalar dependencias con `python -m pip install -r requirements.txt`, iniciar con `uvicorn app.main:app --reload` y ejecutar `python -m pytest -q`. La corrida local `3 passed` fue una ejecución anticipada del Implementador y no constituye verificación formal. El Verificador no ha ejecutado pytest ni smoke.
+Los comandos reproducibles son instalar dependencias con `python -m pip install -r requirements.txt`, iniciar con `uvicorn app.main:app --reload` y ejecutar `python -m pytest -q`. La corrida local `3 passed` fue una ejecución anticipada del Implementador y no constituye verificación formal. El Verificador no ha ejecutado pytest ni smoke; el Verificador no ha sido ejecutado.
 
 Este repositorio no tenía una convención previa de receta/skill de verificación; se documentaron los comandos reproducibles en `README.md` en vez de agregar una estructura nueva.
 
-Para el SHA de referencia `310db7660bbec7e93081867fa90db28c1fbac2a3`, los runs de pytest de GitHub Actions [51756324839](https://github.com/azaelr2/Azael_Code/actions/runs/51756324839) y [51756320379](https://github.com/azaelr2/Azael_Code/actions/runs/51756320379) terminaron en `FAILURE` porque la cuenta quedó bloqueada por facturación antes de empezar los jobs. pytest no llegó a ejecutarse; esto no es un fallo de la suite y tampoco significa que CI esté verde.
+Para el SHA de referencia observado antes de esta corrección, `2651561c3d68882ed974537e0ec119206f08874f`, los check runs actuales `51756582575` y `51756587992` terminaron ambos en `FAILURE` por bloqueo de facturación antes de iniciar los jobs. pytest no llegó a ejecutarse: no es un fallo de la suite y tampoco significa que CI esté verde.
 
-Cada SHA nuevo requiere revisión estática antes de la verificación.
+Cada SHA nuevo requiere revisión estática antes de la verificación. El Verificador solo se habilita después de que el Revisor emita APROBAR sobre exactamente el mismo SHA publicado.
 
 La corrección actual es docs-only y se realiza en la misma rama. No se modifican `app/`, tests ni workflow. No se ejecutan pruebas ni smoke.
 
 ## Estado de GitHub
 
-El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN/DRAFT`. La rama es `feature/piloto-fastapi-tareas` y la base es `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El HEAD publicado que se observó antes de esta corrección documental fue 310db7660bbec7e93081867fa90db28c1fbac2a3; esta actualización docs-only se realiza en la misma rama y su nuevo SHA se reporta por Orquestador.
+El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN/DRAFT`. La rama es `feature/piloto-fastapi-tareas` y la base es `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El SHA de referencia observado antes de esta corrección documental fue `2651561c3d68882ed974537e0ec119206f08874f`; esta actualización docs-only se realiza en la misma rama y genera un nuevo SHA.
 
 ## Límites conocidos
 
