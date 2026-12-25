@@ -6,13 +6,13 @@ API mínima en `app/main.py`: `GET /health`, `GET /tareas` y `POST /tareas`. El 
 
 ## Verificación
 
-Los comandos reproducibles son instalar dependencias con `python -m pip install -r requirements.txt`, iniciar con `uvicorn app.main:app --reload` y ejecutar `python -m pytest -q`. El registro `3 passed` corresponde a una ejecución local anticipada del Implementador, realizada antes de la aprobación estática; no constituye la verificación formal. Revisor aprobó localmente el commit previo `e1d66337ca57761892877dfbc36ccd586c63e99d`. Verificador todavía no ha ejecutado pytest ni smoke. El workflow `.github/workflows/tests.yml` está configurado para instalar requirements y ejecutar pytest en GitHub Actions, pero esa ejecución remota sigue pendiente.
+Los comandos reproducibles son instalar dependencias con `python -m pip install -r requirements.txt`, iniciar con `uvicorn app.main:app --reload` y ejecutar `python -m pytest -q`. La ejecución local `3 passed` fue anticipada por el Implementador y no constituye verificación formal. El Verificador formal todavía no ha ejecutado pytest ni smoke. En el HEAD anterior a esta corrección (`967a76fa30b6f73a0b626f94fd5c21e15a8726f4`), dos checks `pytest` de GitHub Actions terminaron en `FAILURE`: [run 51755121042](https://github.com/azaelr2/Azael_Code/actions/runs/51755121042) y [run 51755111890](https://github.com/azaelr2/Azael_Code/actions/runs/51755111890). Los logs de fallo no están disponibles: `gh run view --log-failed` reportó `log not found`.
 
 Este repositorio no tenía una convención previa de receta/skill de verificación; se documentaron los comandos reproducibles en `README.md` en vez de agregar una estructura nueva.
 
 ## Estado de Git
 
-Implementación basada en `main` (`d84f601619f3d184ab2ff7ef9dbacc025145f9e4`) en la rama `feature/piloto-fastapi-tareas`, con commit local. La sesión GitHub CLI se reportó sin autenticar (`You are not logged into any GitHub hosts. To log in, run: gh auth login`); no se inició sesión. El push intentado previamente terminó con código 128: `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. No hubo push ni PR: GitHub Actions y el PR remoto siguen pendientes; el borrador requiere un conector autenticado.
+El PR [#1](https://github.com/azaelr2/Azael_Code/pull/1) está `OPEN` y en estado `DRAFT`. La rama es `feature/piloto-fastapi-tareas`, con base `d84f601619f3d184ab2ff7ef9dbacc025145f9e4`. El HEAD remoto publicado antes de esta corrección documental era `967a76fa30b6f73a0b626f94fd5c21e15a8726f4`. El Revisor pidió corregir el estado remoto; esta corrección es solo documentación. No se ha realizado push de este commit de documentación; queda pendiente para el Orquestador.
 
 ## Límites conocidos
 
